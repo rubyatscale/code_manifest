@@ -35,10 +35,10 @@ module CodeManifest
     def matches(paths)
       Array(paths)
         .select do |path|
-          cached_match = if @cache.key?(path)
-            @cache.fetch(path)
+          if @cache.key?(path)
+            cached_match = @cache.fetch(path)
           else
-            @cache[path] = [
+            cached_match = @cache[path] = [
               inclusion_rules.any? { |rule| rule.match?(path) },
               exclusion_rules.any? { |rule| rule.match?(path) }
             ]
