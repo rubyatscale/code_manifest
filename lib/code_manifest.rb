@@ -11,7 +11,7 @@ module CodeManifest
   end
 
   MANIFEST_FILE = ".code_manifest.yml"
-  KEY_PATTERN = /[a-z_0-9]+/.freeze
+  KEY_PATTERN = /[a-z_0-9]+/
 
   class << self
     def [](name)

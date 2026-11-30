@@ -1,0 +1,40 @@
+inherit_from: .rubocop_todo.yml
+
+inherit_mode:
+  merge:
+    - Exclude
+    - Include
+
+inherit_gem:
+  rubocop-gusto:
+    - config/default.yml
+  rubocop-rubyfmt:
+    - config/default.yml
+
+plugins:
+  - rubocop-gusto
+  - rubocop-rubyfmt
+
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.3
+  Exclude:
+    - bin/**/*
+    - vendor/bundle/**/**
+
+# This repo does not use Sorbet.
+Sorbet:
+  Enabled: false
+
+# Development dependencies are declared in the gemspec.
+Gemspec/DevelopmentDependencies:
+  Enabled: true
+  EnforcedStyle: gemspec
+
+Gemspec/RequireMFA:
+  Enabled: false
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes

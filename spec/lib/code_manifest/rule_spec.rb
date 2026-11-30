@@ -2,7 +2,6 @@
 
 require "fileutils"
 require "pathname"
-require "set"
 require "tmpdir"
 
 RSpec.describe CodeManifest::Rule do

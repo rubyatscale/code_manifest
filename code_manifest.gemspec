@@ -20,6 +20,8 @@ Gem::Specification.new do |spec|
 
   spec.files = Dir["LICENSE", "README.md", "lib/**/*"]
 
-  spec.add_development_dependency("rspec")
   spec.add_development_dependency("debug")
+  spec.add_development_dependency("rspec")
+  spec.add_development_dependency("rubocop-gusto")
+  spec.add_development_dependency("rubocop-rubyfmt")
 end
